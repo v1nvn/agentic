@@ -1,5 +1,9 @@
 # Rules plugin — catalogue · config · per-session render
 
+## Prereqs
+
+- https://news.ycombinator.com/item?id=50403153
+
 ## Goal
 
 One plugin, `rules`: a versioned catalogue of the owner's working rules behind a
