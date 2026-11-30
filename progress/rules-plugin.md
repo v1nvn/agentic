@@ -32,7 +32,7 @@ is still live and would double-load with the hook until X1 deletes it.
 
 ## Next step
 
-`/todo:run progress/rules-plugin.md` from C1.
+Build group C1 of progress/rules-plugin.md.
 
 ## Steps
 

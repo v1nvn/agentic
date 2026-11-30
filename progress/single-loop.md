@@ -6,22 +6,20 @@
 
 The todo plugin works the way the owner ran the testril capacity rework by hand:
 
-- `/todo:run <thread> <group>` is a builder in a top-level session the owner opens: it takes
-  one whole group — the units of one PR — end to end and opens the PR.
+- A top-level session the owner opens builds one whole group — the units of one PR — end to
+  end under the rules' build habits and opens the PR; no skill drives the build.
 - `/todo:review <pr>` and `/todo:review <thread>` are a blind review in a fresh session: they
   print verified findings and stop; the owner routes them.
 - No orchestrator session and no role agents for building or reviewing remain.
-- The thread file is cut by group: each group carries its tier, consults, stop rules, review
-  lens and rig; units stay one-commit outcomes inside it.
+- The thread file is cut by group: a section per PR with its base and units; units stay
+  one-commit outcomes inside it.
 - `/todo:brainstorm` is gone; what real use showed worth keeping lives in `/todo:new`.
 
 ## Current state
 
-- Every unit is built: R1–R7 one commit each, one fix commit from the skill review against
+- R1–R7 shipped in v0.57.0 (PR #49); R8 is built on `todo-rework`. One commit each, one fix commit from the skill review against
   `references/skill-review.md` and the upstream skill-creator (which also promoted four
   upstream rules into that reference), and one from a blind review of the branch.
-- A pick taken mid-build: R2's criterion as cut said `run/SKILL.md` dispatches no agent; the
-  Design's consults run as a read-only agent, so the criterion was rewritten to allow it.
 - Gates green after every commit: `build-skills.mjs`, `claude plugin validate packages/todo`,
   prettier, eslint on the postmortem script. The reworked postmortem ran on a real builder
   session and flagged its re-fired gates and sleep polls.
@@ -35,20 +33,16 @@ The todo plugin works the way the owner ran the testril capacity rework by hand:
     skill loads `/todo:rules`; `/todo:new`'s `[title]` path skips the slug check; the
     postmortem's no-argument session is itself; the auditor restamps with fixes only
     proposed.
-  - `progress/asks-audit.md` and `progress/grill.md` overlap this rework (review verifies, a
-    consult before a stop, unit authoring); the owner rules what they keep.
+  - `progress/grill.md` overlaps this rework (unit authoring); the owner rules what it keeps.
 
 ## Next step
 
-Merge the PR and cut a minor release (owner), then close this thread and run the Plan's
+Merge R8's PR and cut a minor release, then close this thread and run the Plan's
 measure on the first threads cut in the new shape.
 
 ## Steps
 
-### R1 · todo: roles up a level, threads cut by PR · opus/high
-
-- **Review lens:** every surface states the same rule once; nothing names a retired door, role
-  or cell.
+### R1 · todo: roles up a level, threads cut by PR
 
 | id  | unit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | close criteria                                                                                                                                                                                                                                       |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -59,6 +53,7 @@ measure on the first threads cut in the new shape.
 | R5  | The other surfaces say the same thing: `handoff`, `status`, `postmortem` (skill and its violation labels), the auditor, the README, and AGENTS.md's todo lines                                                                                                                                                                                                                                                                                                                        | `grep -rn -E "todo:builder\|todo:reviewer\|session unit\|orchestrator\|-builder\.md" packages/todo AGENTS.md` prints nothing outside the postmortem's measure of old runs; validate passes; prettier passes. Landed: e66fbd9, fixes 0894ffc, f14f1d8 |
 | R6  | `/todo:brainstorm` removed; what its real use in the two weeks before this thread showed worth keeping folds into `/todo:new`                                                                                                                                                                                                                                                                                                                                                         | `skills/brainstorm/` is gone; no surface names `/todo:brainstorm`; validate passes. Landed: 6be9161                                                                                                                                                  |
 | R7  | Tracking: `progress/run-orchestrator-loop.md` closes — its question has no loop left to ask about; the index entry "re-measure under the role agents" goes for the same reason                                                                                                                                                                                                                                                                                                        | The file is appended to `archive/run-orchestrator-loop.md` and deleted; `TODO.md` has neither entry and this thread's entry carries this title. Landed: bb0d460                                                                                      |
+| R8 | `/todo:run` removed: the rules carry the build habits — a branch per group, the gate before each unit's commit, a draft PR never merged, the fold before the session ends; the group fields only run read (tier, Consults, Stops, Review lens, Rig, tactical map, enforcement inventory, ritual records) gone from rules, new, review, the auditor, postmortem and the README; `progress/asks-audit.md` deleted — its A1 landed in R3, A2–A4 targeted removed surfaces | `skills/run/` is gone; `git grep -n "todo:run" packages/todo AGENTS.md README.md` prints nothing; validate passes; prettier passes |
 
 ## Plan
 
@@ -90,8 +85,13 @@ measure on the first threads cut in the new shape.
   the same session or copy/paste the findings to the builder session").
 - **A thread review before merge**: the human reviewer read PRs 363–366 together and found 4
   defects the per-PR reviews missed, two breaking the thread's Goal.
-- **The floor stops stay**: money (unit 20 shipped a paid job retrying forever without a
-  stop), a changed test assertion, a file the thread does not name, a change to the unit cut.
+- **No build skill.** In testril since 8 Nov, `/todo:run` ran in 11 sessions, 8 of them
+  invoked by the model; every build prompt since 19 Nov says "do not use /todo:run", and those
+  sessions built from the thread alone. Its stop floor turned routine build choices into
+  questions (32 in session `1df29b57`), and its group fields stopped a build before any code
+  (`ad7612a8`). (owner: "I feel we should just do 1 and 2" — delete run and rulings, add no
+  asking skill and no handoff rework, because a fixed format "wraps things in a hypothetical
+  box")
 - **The thread cuts PRs** (owner: "It is upto todo:new to tell what is a pr, what is a unit"):
   the capacity thread's per-unit tier and consult cells were ignored once a session took a
   whole PR; only the consult the launch prompt named ran.

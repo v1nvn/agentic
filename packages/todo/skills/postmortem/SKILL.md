@@ -1,6 +1,6 @@
 ---
 name: postmortem
-description: Read a finished build or review session's transcripts and report where the time and money went and which run rules were broken — the time tree across the session, its subagents and background commands, the token ledger and cost, totals per 100 changed lines, and mechanical waste shapes.
+description: Read a finished build or review session's transcripts and report where the time and money went — the time tree across the session, its subagents and background commands, the token ledger and cost, totals per 100 changed lines, and mechanical waste shapes.
 argument-hint: [session-id]
 disable-model-invocation: true
 ---
@@ -19,7 +19,7 @@ The transcript is `~/.claude/projects/<slug>/<id>.jsonl`; its subagents are
 
 Run `node ${CLAUDE_PLUGIN_ROOT}/skills/postmortem/scripts/analyze.mjs <transcript> <gate-pattern>`.
 The gate pattern is required: the autopsied repo's suite command — the workspace gate line
-the thread's tactical map pins, else the repo's gate from its CLAUDE.md or package scripts. It prints markdown:
+the thread's Plan names, else the repo's gate from its CLAUDE.md or package scripts. It prints markdown:
 
 - the time tree: wall, owner wait (owner questions included), stalls, session generation, every subagent's wall split
   into generation and tools, every background span with how much of it overlapped work;
@@ -37,18 +37,18 @@ the thread's tactical map pins, else the repo's gate from its CLAUDE.md or packa
 
 ## Judge
 
-Read the run's thread file and its `progress/.scratch/` records. Drop every candidate
-the records explain — a firing the thread file mandates, a flake whose failure is quoted,
+Read the thread file the session built, when it built one. Drop every candidate
+the thread explains — a firing the thread file mandates, a flake whose failure is quoted,
 a wait an inherent dependency chain forces. Confirm each survivor with its minutes and
 the rule the script printed beside it.
 
 ## Report
 
-One grouped time table; the run's totals — wall, tokens, cost and dispatches — with
-tokens per 100 changed lines and the run's shape named (units, groups, commits, lines),
+One grouped time table; the session's totals — wall, tokens, cost and dispatches — with
+tokens per 100 changed lines and the session's shape named (units, groups, commits, lines),
 never figures divided by units, which re-cutting the same work would move; the violation
 list with minutes; then levers ranked by the
-minutes they touch, each naming where it lands — this plugin's skills, the run's thread
+minutes they touch, each naming where it lands — this plugin's skills, the thread
 file, or the repo. End with what the measure cannot see. Say plainly when a big number is
 the price of evidence the thread file demands, not waste.
 

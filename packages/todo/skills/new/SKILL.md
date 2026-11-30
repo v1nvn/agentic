@@ -66,22 +66,10 @@ the owner kept. An index entry with no file needs no notes.
 
 ## Cutting groups
 
-A thread with Steps is cut here into groups and units, because a `/todo:run` session builds one
-whole group from the thread alone. Per the rules' group and unit tests, and per group:
+A thread with Steps is cut here into groups and units, per the rules' group and unit tests,
+because one session builds a whole group from the thread alone.
 
-- **Tier** — one model or `model/effort` pair for the group, the highest any of its units
-  needs; `owner` for a group of decisions the run must not build.
-- **Consults** — for each unit that sets a design rule, a resource budget, or a seam a later
-  unit or group relies on: the exact questions a read-only consult answers before it builds.
-- **Stops** — every measure the design rests on, with its bar; a miss stops the build for the
-  owner.
-- **Review lens** — what the review weighs beyond regressions, seams and simplification.
-- **Rig** — what the group measures with, ready on the branch, how to run it, and what it
-  shares that breaks a second run beside it (a port, a wallet, a fixture directory).
-- **Plan** — the tactical map's cheap-check lines beside the workspace gate, and the Goal's
-  measure the thread review re-runs.
-
-Before the mint ends, read the thread as a fresh builder would. Every value a unit relies on —
+Before the mint ends, read the thread as a fresh session would. Every value a unit relies on —
 a threshold, a timeout, a limit — is in the thread with its source and its arithmetic; every
 test, file or helper the thread cites exists on the base branch; nothing the sitting decided
 lives only in the conversation. A gap is filled, or written as an open question.

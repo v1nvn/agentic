@@ -1,7 +1,7 @@
 {
   "name": "todo",
   "version": "0.57.0",
-  "description": "Work tracking \u2014 the rules plus seven verbs (init, new, run, review, status, handoff, postmortem) over TODO.md, progress/, references/, archive/, and the auditor agent an audit dispatches.",
+  "description": "Work tracking \u2014 the rules plus six verbs (init, new, review, status, handoff, postmortem) over TODO.md, progress/, references/, archive/, and the auditor agent an audit dispatches.",
   "author": {
     "name": "v1nvn",
     "email": "v1n@outlook.com"

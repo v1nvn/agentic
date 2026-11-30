@@ -15,8 +15,8 @@ const BASH_TIMEOUT = 120000;
 const STALL_SLACK = 60000;
 const RULE = {
   stalled: 'a stalled host, not a rule',
-  sleepPoll: 'run: never poll with `sleep`',
-  refire: 'run: a gate re-fires only for a stated cause',
+  sleepPoll: 'waste: a wait polled with `sleep`',
+  refire: 'waste: a gate re-ran with no stated cause',
   serializedTail: 'a lever, not a rule: other work could have run beside it',
 };
 
