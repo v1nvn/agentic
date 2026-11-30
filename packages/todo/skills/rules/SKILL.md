@@ -65,7 +65,7 @@ description: The work-tracking rules — TODO.md is the index, progress/<slug>.m
 ```
 # <title>
 
-**Todo:** 0.57.0
+**Todo:** 0.58.0
 
 ## Goal
 ## Current state
