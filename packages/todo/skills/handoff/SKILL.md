@@ -27,8 +27,8 @@ facts.
    <next step>. <One line: anything a fresh session would otherwise get wrong.>
    ```
 
-   A group still building hands off as `/todo:run <thread> <group>`, which resumes on the
-   group's branch.
+   A group still building names its branch `<slug>-<group id>` in that line; the fresh
+   session resumes there.
 
 ## Case 2 — no thread (throwaway work, cross-repo handoff, or a non-repo cwd)
 

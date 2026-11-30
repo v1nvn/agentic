@@ -6,11 +6,11 @@ A Claude Code plugin marketplace: `readability` and `omlx` (local MCP servers) p
 `/zai-usage` and `/tokens-usage` open the usage panes, `/tokens-top` the live
 session),
 `statusline` (status line +
-agent panel), `rulings` (decision pages), `notify` (native macOS banners), and
-`todo` (work tracking) — eleven
+agent panel), `notify` (native macOS banners), and
+`todo` (work tracking) — ten
 independently-installable plugins
 in one repo. Each plugin's root is its package home, `packages/<name>/` itself.
-Eight homes publish npm code (`@v1nvn/*`), while
+Seven homes publish npm code (`@v1nvn/*`), while
 `enhansome` points its
 `.mcp.json` at the deployed server, and `notify` and `todo` carry no package —
 `notify` a manifest and a hooks module, `todo` manifest, skills and agents.
@@ -161,9 +161,9 @@ time, so it speaks only to that model.
   (never add a second skill, keep a version pinned) is noise in a `SKILL.md`.
 - **Emphasis is earned by a reason.** State a constraint plainly with its _because_; caps and
   `NEVER` are for contract facts and routing, not for steering behavior.
-- **todo: `/todo:run` is the primary skill.** `rules` defines the thread-file shape `run`
-  and `review` consume, and every other todo skill stays in sync with the three — a change
-  to one lands in the others in the same change.
+- **todo: `rules` is the primary skill.** It defines the thread-file shape every other
+  todo skill reads and writes, and they stay in sync with it — a change to one lands in the
+  others in the same change.
 - **A subagent is steered by its role file and its brief, never by hooks.** Hooks that
   block, rewrite or inject into a worker's calls are regressions waiting to happen.
 - **Promotion out of a thread is rare and strict.** A rule reaches a consumer repo's

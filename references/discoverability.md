@@ -12,16 +12,16 @@ Each surface competes in an existing demand pool. Launch where the pool's
 audience already gathers; the marketplace is the install path, not the
 discovery surface.
 
-| Surface                                | Pool                                        | Incumbents (verified stars)                                                   | Launch venue                           |
-| -------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------- |
-| `tokens`                               | claude code usage                           | Usage-Monitor 8.8k★, Clawdmeter 2.3k★, ccseva 806★, ccusage (npm)             | r/ClaudeAI                             |
-| `statusline`                           | claude code statusline                      | CCometixLine 3.5k★, claude-statusline 1.4k★, best-claude-hud 998★             | r/ClaudeAI                             |
-| `zai`                                  | GLM Coding Plan quota                       | official `glm-plan-usage` plugin, opencode-glm-quota, VS Code tracker — young | r/ZaiGLM, V2EX, r/ChatGPTCoding        |
-| `readability`                          | url → markdown MCP                          | Firecrawl, Jina Reader (both commercial)                                      | MCP Registry, Glama, mcp.so            |
-| `omlx`                                 | local-LLM delegation MCP                    | none dominant                                                                 | MCP directories                        |
-| `rm`                                   | reMarkable tooling                          | awesome-reMarkable 7.8k★, rmapi 1k★ (frozen by an unmaintained banner)        | r/RemarkableTablet, awesome-reMarkable |
-| `todo`                                 | claude code todo — empty pool (top repo 5★) | none                                                                          | HN Show HN, as the story               |
-| `md`, `notify`, `rulings`, `enhansome` | no pool of their own                        | —                                                                             | ride the marketplace page              |
+| Surface                     | Pool                                        | Incumbents (verified stars)                                                   | Launch venue                           |
+| --------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------- |
+| `tokens`                    | claude code usage                           | Usage-Monitor 8.8k★, Clawdmeter 2.3k★, ccseva 806★, ccusage (npm)             | r/ClaudeAI                             |
+| `statusline`                | claude code statusline                      | CCometixLine 3.5k★, claude-statusline 1.4k★, best-claude-hud 998★             | r/ClaudeAI                             |
+| `zai`                       | GLM Coding Plan quota                       | official `glm-plan-usage` plugin, opencode-glm-quota, VS Code tracker — young | r/ZaiGLM, V2EX, r/ChatGPTCoding        |
+| `readability`               | url → markdown MCP                          | Firecrawl, Jina Reader (both commercial)                                      | MCP Registry, Glama, mcp.so            |
+| `omlx`                      | local-LLM delegation MCP                    | none dominant                                                                 | MCP directories                        |
+| `rm`                        | reMarkable tooling                          | awesome-reMarkable 7.8k★, rmapi 1k★ (frozen by an unmaintained banner)        | r/RemarkableTablet, awesome-reMarkable |
+| `todo`                      | claude code todo — empty pool (top repo 5★) | none                                                                          | HN Show HN, as the story               |
+| `md`, `notify`, `enhansome` | no pool of their own                        | —                                                                             | ride the marketplace page              |
 
 ## The npm face
 

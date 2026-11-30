@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "agentic",
   "version": "0.57.0",
-  "description": "Eleven independent Claude Code plugins — readability (MCP server), omlx (local inference MCP server), enhansome (registry search MCP server), rm (reMarkable), md (Markdown-Viewer), zai (GLM usage), tokens (local token usage), statusline (status line + agent panel), todo (work tracking), rulings (decision pages), notify (native macOS banners).",
+  "description": "Ten independent Claude Code plugins — readability (MCP server), omlx (local inference MCP server), enhansome (registry search MCP server), rm (reMarkable), md (Markdown-Viewer), zai (GLM usage), tokens (local token usage), statusline (status line + agent panel), todo (work tracking), notify (native macOS banners).",
   "owner": {
     "name": "v1nvn",
     "email": "v1n@outlook.com"
@@ -60,13 +60,7 @@
       "name": "todo",
       "source": "./packages/todo",
       "category": "productivity",
-      "description": "Work tracking — the rules plus seven verbs (init, new, run, review, status, handoff, postmortem) over TODO.md, progress/, references/, archive/, and the auditor agent an audit dispatches."
-    },
-    {
-      "name": "rulings",
-      "source": "./packages/rulings",
-      "category": "productivity",
-      "description": "Put decisions the owner must make on one local HTML page — each ruling self-contained, its options pictured and lettered."
+      "description": "Work tracking — the rules plus six verbs (init, new, review, status, handoff, postmortem) over TODO.md, progress/, references/, archive/, and the auditor agent an audit dispatches."
     },
     {
       "name": "notify",

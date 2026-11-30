@@ -1,5 +1,9 @@
 # Rules plugin — catalogue · config · per-session render
 
+## Prereqs
+
+- https://news.ycombinator.com/item?id=50403153
+
 ## Goal
 
 One plugin, `rules`: a versioned catalogue of the owner's working rules behind a
@@ -28,7 +32,7 @@ is still live and would double-load with the hook until X1 deletes it.
 
 ## Next step
 
-`/todo:run progress/rules-plugin.md` from C1.
+Build group C1 of progress/rules-plugin.md.
 
 ## Steps
 

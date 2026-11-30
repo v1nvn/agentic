@@ -14,9 +14,9 @@ Named from the HN thread on shipping AI-written code you don't understand
 (news.ycombinator.com/item?id=50151036): iamwil's `/grill-me` and Matt Pocock's
 `/grilling` — the agent interviews the author to kill spec ambiguity before code
 exists. No todo surface interrogates a unit's author: units are written into the
-thread file, and their ambiguity surfaces later as a builder deviation stop or a
-review finding, both costlier than an answer at authoring. No run has yet stopped on
-an ambiguous unit — the case for the door is borrowed, not lived.
+thread file, and their ambiguity surfaces later as a question mid-build or a review
+finding, both costlier than an answer at authoring. The case for the door is borrowed,
+not lived.
 
 ## Next step
 
@@ -32,9 +32,8 @@ Owner ruling on G1.
 
 Open questions for the ruling:
 
-- Is the door earned — no run has yet stopped on an ambiguous unit.
-- The surface: at mint (`/todo:new`), before the builder is dispatched (`/todo:run`),
-  or a skill the session invokes on demand.
+- Is the door earned — no build has yet stalled on an ambiguous unit.
+- The surface: at mint (`/todo:new`), or a skill the session invokes on demand.
 - Who interviews: the session, or a dispatched role.
 - Where answers land: folded into the unit's row and Plan, as a consult's rulings are.
 
