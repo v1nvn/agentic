@@ -6,11 +6,11 @@ A Claude Code plugin marketplace: `readability` and `omlx` (local MCP servers) p
 `/zai-usage` and `/tokens-usage` open the usage panes, `/tokens-top` the live
 session),
 `statusline` (status line +
-agent panel), `rulings` (decision pages), `notify` (native macOS banners), and
-`todo` (work tracking) — eleven
+agent panel), `notify` (native macOS banners), and
+`todo` (work tracking) — ten
 independently-installable plugins
 in one repo. Each plugin's root is its package home, `packages/<name>/` itself.
-Eight homes publish npm code (`@v1nvn/*`), while
+Seven homes publish npm code (`@v1nvn/*`), while
 `enhansome` points its
 `.mcp.json` at the deployed server, and `notify` and `todo` carry no package —
 `notify` a manifest and a hooks module, `todo` manifest, skills and agents.
