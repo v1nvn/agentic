@@ -30,7 +30,6 @@
   must not accrete.
 - **todo — board pane or band** · [packages/todo]
   Wanted: a zero-token always-visible board; the cost is an island parser of shapes `todo:rules` defines in prose. Unruled — held in the archived consult, archive/mods-port.md.
-- **todo — roles move up a level; threads cut by PR** · HIGH · [packages/todo] → progress/single-loop.md
 - **Grill — interview pass on unit authoring** · [packages/todo] → progress/grill.md
 
 ## Parked
