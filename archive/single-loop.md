@@ -17,7 +17,7 @@ The todo plugin works the way the owner ran the testril capacity rework by hand:
 
 ## Current state
 
-- R1–R7 shipped in v0.57.0 (PR #49); R8 is built on `todo-rework`. One commit each, one fix commit from the skill review against
+- R1–R7 shipped in v0.57.0 (PR #49), R8 in v0.58.0 (PR #52). One commit each, one fix commit from the skill review against
   `references/skill-review.md` and the upstream skill-creator (which also promoted four
   upstream rules into that reference), and one from a blind review of the branch.
 - Gates green after every commit: `build-skills.mjs`, `claude plugin validate packages/todo`,
@@ -37,8 +37,8 @@ The todo plugin works the way the owner ran the testril capacity rework by hand:
 
 ## Next step
 
-Merge R8's PR and cut a minor release, then close this thread and run the Plan's
-measure on the first threads cut in the new shape.
+Closed: every unit shipped. The Plan's measure is dropped — it measured `/todo:run` sessions,
+and R8 removed them. Owed work was posted to the owner at close and dropped with the file.
 
 ## Steps
 
@@ -53,7 +53,7 @@ measure on the first threads cut in the new shape.
 | R5  | The other surfaces say the same thing: `handoff`, `status`, `postmortem` (skill and its violation labels), the auditor, the README, and AGENTS.md's todo lines                                                                                                                                                                                                                                                                                                                        | `grep -rn -E "todo:builder\|todo:reviewer\|session unit\|orchestrator\|-builder\.md" packages/todo AGENTS.md` prints nothing outside the postmortem's measure of old runs; validate passes; prettier passes. Landed: e66fbd9, fixes 0894ffc, f14f1d8 |
 | R6  | `/todo:brainstorm` removed; what its real use in the two weeks before this thread showed worth keeping folds into `/todo:new`                                                                                                                                                                                                                                                                                                                                                         | `skills/brainstorm/` is gone; no surface names `/todo:brainstorm`; validate passes. Landed: 6be9161                                                                                                                                                  |
 | R7  | Tracking: `progress/run-orchestrator-loop.md` closes — its question has no loop left to ask about; the index entry "re-measure under the role agents" goes for the same reason                                                                                                                                                                                                                                                                                                        | The file is appended to `archive/run-orchestrator-loop.md` and deleted; `TODO.md` has neither entry and this thread's entry carries this title. Landed: bb0d460                                                                                      |
-| R8 | `/todo:run` removed: the rules carry the build habits — a branch per group, the gate before each unit's commit, a draft PR never merged, the fold before the session ends; the group fields only run read (tier, Consults, Stops, Review lens, Rig, tactical map, enforcement inventory, ritual records) gone from rules, new, review, the auditor, postmortem and the README; `progress/asks-audit.md` deleted — its A1 landed in R3, A2–A4 targeted removed surfaces | `skills/run/` is gone; `git grep -n "todo:run" packages/todo AGENTS.md README.md` prints nothing; validate passes; prettier passes |
+| R8 | `/todo:run` removed: the rules carry the build habits — a branch per group, the gate before each unit's commit, a draft PR never merged, the fold before the session ends; the group fields only run read (tier, Consults, Stops, Review lens, Rig, tactical map, enforcement inventory, ritual records) gone from rules, new, review, the auditor, postmortem and the README; `progress/asks-audit.md` deleted — its A1 landed in R3, A2–A4 targeted removed surfaces | `skills/run/` is gone; `git grep -n "todo:run" packages/todo AGENTS.md README.md` prints nothing; validate passes; prettier passes. Landed: d1ac053 |
 
 ## Plan
 
