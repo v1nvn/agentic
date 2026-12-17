@@ -45,7 +45,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "vite": "^8.3.5",
+    "vite": "^8.3.7",
     "vite-node": "^6.0.0",
     "vitest": "^5.0.5"
   }
