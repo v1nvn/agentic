@@ -1,5 +1,5 @@
 name: gate
-description: The full suite — install, lint, format check, audit, typecheck, unit and mod engine tests, manifest validation, version-pin check, skill lint. Assumes the repo is already checked out.
+description: The full suite — install, lint, format check, audit, typecheck, unit and mod engine tests, manifest validation, version-pin check, package install check, skill lint. Assumes the repo is already checked out.
 runs:
   using: composite
   steps:
@@ -50,6 +50,9 @@ runs:
       shell: bash
     - name: Check package versions ride the repo version
       run: node .github/scripts/set-version.mjs --check
+      shell: bash
+    - name: Check every package installs and starts from its tarball
+      run: node .github/scripts/check-install.mjs
       shell: bash
     - name: Lint skills
       run: node .github/scripts/build-skills.mjs
