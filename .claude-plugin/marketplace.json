@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "agentic",
   "version": "0.58.1",
-  "description": "Ten independent Claude Code plugins — readability (MCP server), omlx (local inference MCP server), enhansome (registry search MCP server), rm (reMarkable), md (Markdown-Viewer), zai (GLM usage), tokens (local token usage), statusline (status line + agent panel), todo (work tracking), notify (native macOS banners).",
+  "description": "Eleven independent Claude Code plugins — readability (MCP server), omlx (local inference MCP server), enhansome (registry search MCP server), rm (reMarkable), md (Markdown-Viewer), zai (GLM usage), tokens (local token usage), statusline (status line + agent panel), todo (work tracking), notify (native macOS banners), muneem (runs other sessions).",
   "owner": {
     "name": "v1nvn",
     "email": "v1n@outlook.com"
@@ -67,6 +67,12 @@
       "source": "./packages/notify",
       "category": "productivity",
       "description": "Native macOS banners on permission prompts and true-done turns — the repo, the session, and the message itself."
+    },
+    {
+      "name": "muneem",
+      "source": "./packages/muneem",
+      "category": "productivity",
+      "description": "Runs other Claude Code sessions for you — starts them, waits, checks what they did, brings you only what needs you — and a watcher that checks the muneem itself."
     }
   ]
 }

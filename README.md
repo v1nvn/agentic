@@ -1,10 +1,10 @@
 # agentic
 
-Ten Claude Code plugins, installed independently from one marketplace. The code lives
+Eleven Claude Code plugins, installed independently from one marketplace. The code lives
 in eight npm packages (`@v1nvn/*`); each plugin directory is a thin manifest — most run
 their package through version-pinned `npx`; `enhansome` is an HTTP MCP config pointing
-at the hosted registry server, and `todo` and `notify` carry no package — `todo`
-manifest + skills, `notify` a hooks module.
+at the hosted registry server, and `todo`, `notify` and `muneem` carry no package — `todo`
+manifest + skills, `notify` a hooks module, `muneem` skills + one script.
 
 | Plugin          | What it does                                                                                                                           | Invoke                                                |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
@@ -18,6 +18,7 @@ manifest + skills, `notify` a hooks module.
 | **statusline**  | Pick a theme for the status line + agent panel, or revert the setup.                                                                   | `/statusline:lab`                                     |
 | **todo**        | Work tracking — the rules plus six verbs over `TODO.md`, `progress/`, `references/`, `archive/`. Every repo carries data only.         | `/todo:new`, or a what's-next ask                     |
 | **notify**      | Native macOS banners on permission prompts and true-done turns — the repo, the session's own title, the message itself.                | automatic — fires on its own                          |
+| **muneem**      | Runs other Claude Code sessions for you, checks their work and brings you what needs you. A second skill watches the muneem.           | `/muneem`, `/muneem:watch`                            |
 
 `rm`, `md`, `zai`, `tokens` and `notify` are zero-token the mod way — a function-hook module serves a surface the model never reads.
 
@@ -34,7 +35,7 @@ Add the marketplace, then install any subset. Each plugin stands alone.
 
 ```sh
 claude plugin marketplace add v1nvn/agentic
-claude plugin install rm@agentic        # or: readability, omlx, enhansome, md, zai, tokens, statusline, todo, notify
+claude plugin install rm@agentic        # or: readability, omlx, enhansome, md, zai, tokens, statusline, todo, notify, muneem
 ```
 
 Start Claude Code and run the command shown above for the plugin you installed.
@@ -138,7 +139,7 @@ gone: a blank line at the next paint.
 ## Layout
 
 A plugin's root is its package home; there is no `plugins/` directory — all
-ten plugins root at `packages/<name>/` itself. Seven homes publish
+eleven plugins root at `packages/<name>/` itself. Seven homes publish
 npm code.
 
 ```
@@ -161,8 +162,9 @@ packages/                           one yarn workspace — every plugin's home
   statusline/                        the configure CLI + renderer, pure TS (@v1nvn/statusline) — the plugin root itself:
                                      .claude-plugin/ + SKILL.md (see statusline above)
                                      + src/render/launcher.mjs (the data-dir deploy, zero deps)
-  enhansome/  todo/                 package-less homes — the plugin root itself:
+  enhansome/  todo/  muneem/        package-less homes — the plugin root itself:
                                     .claude-plugin/ + .mcp.json, todo: .claude-plugin/ + skills/ + README.md
+                                    muneem: .claude-plugin/ + skills/ + scripts/ + README.md
 types/claude-code.d.ts              vendored mod API declarations, engine-written per version
 tsconfig.mods.json                  type-checks every mod package against the vendored types
 ```
