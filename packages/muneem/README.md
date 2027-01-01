@@ -28,7 +28,8 @@ one. Each ends on one of three lines, which is what the muneem waits for:
 | `MUNEEM: needs the owner` | It has a question. You answer it in the muneem.      |
 
 The first `done` or `handed over` is not acted on yet. The muneem asks that worker once more
-whether the threads it touched are self-contained, and acts on the ending that follows.
+whether the threads it touched are self-contained, and acts on the ending that follows. Work
+without a thread is asked about its PR or issue, and with neither, for a handoff prompt.
 
 `scripts/sessions.mjs` does the reading and waiting for both skills, and works in a shell:
 

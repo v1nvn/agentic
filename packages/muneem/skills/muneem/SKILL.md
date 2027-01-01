@@ -104,8 +104,9 @@ check and act on:
 
 ```
 Please ensure the progress threads, you have touched are self contained, you have not skipped anything relevant that is only in your context or thinking or scratchpad etc.
-Where the work has no thread, the same goes for its record (a PR, an issue) or the handoff
-prompt. Commit and push what the owner allows, and end with the same MUNEEM line again.
+Where the work has no thread, do the same for its record (a PR, an issue). With no record either,
+write a self contained handoff prompt in your last message. Commit and push what the owner
+allows, and end with the same MUNEEM line again.
 ```
 
 It is a second message and not a line in the brief, because what a worker left out turns up
