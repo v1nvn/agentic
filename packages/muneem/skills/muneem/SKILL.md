@@ -98,6 +98,20 @@ Check before you believe. A worker's report is a claim: look at the commit, the 
 output it rests on. Keep what you checked and what you infer apart in everything you tell the
 owner, and read the code before you advise on it.
 
+The first time a worker ends with `done` or `handed over`, do not act on it yet. Send it this
+with SendMessage, once, then wait on with `--seen`; the ending that follows is the one you
+check and act on:
+
+```
+Please ensure the progress threads, you have touched are self contained, you have not skipped anything relevant that is only in your context or thinking or scratchpad etc.
+Where the work has no thread, do the same for its record (a PR, an issue). With no record either,
+write a self contained handoff prompt in your last message. Commit and push what the owner
+allows, and end with the same MUNEEM line again.
+```
+
+It is a second message and not a line in the brief, because what a worker left out turns up
+when it is asked again after it believes it has finished.
+
 | It says                     | Do                                                                                                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `ended: done`               | Check it against what done means. Start what comes next, or report the end.                                                                            |
