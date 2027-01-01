@@ -1,6 +1,6 @@
 {
   "name": "@v1nvn/omlx",
-  "version": "0.58.1",
+  "version": "0.59.0",
   "description": "MCP server exposing a local omlx inference server (chat, structured output, model status) so coding agents can delegate bulk work to a local model.",
   "type": "module",
   "main": "./src/index.ts",
@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "@v1nvn/agentic-core": "0.58.1",
+    "@v1nvn/agentic-core": "0.59.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
