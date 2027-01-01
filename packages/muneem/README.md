@@ -30,7 +30,7 @@ one. Each ends on one of three lines, which is what the muneem waits for:
 `scripts/sessions.mjs` does the reading and waiting for both skills, and works in a shell:
 
 ```sh
-node scripts/sessions.mjs list                 # live sessions, the muneem marked
+node scripts/sessions.mjs list                 # all sessions, every muneem marked
 node scripts/sessions.mjs read <session>       # what was said, and by whom
 node scripts/sessions.mjs wait <session>       # returns when it ends, needs someone or dies
 ```
@@ -42,4 +42,5 @@ claude plugin marketplace add v1nvn/agentic
 claude plugin install muneem@agentic
 ```
 
-A repo has to be opened once in Claude Code, and trusted, before sessions can start in it.
+Needs Node.js 22 or later. A repo has to be opened once in Claude Code, and trusted, before
+sessions can start in it.

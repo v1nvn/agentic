@@ -15,28 +15,30 @@ The script `node "${CLAUDE_PLUGIN_ROOT}/scripts/sessions.mjs"` is called `sessio
 
 ## Find it
 
-`sessions list` marks every running muneem. Take the one the owner named, or the only one
-there is; with several, ask which. Read its rules in
+`sessions list` marks every muneem, finished ones included. Take the one the owner named, or
+the only one still running; with several, ask which. Read its rules in
 `${CLAUDE_PLUGIN_ROOT}/skills/muneem/SKILL.md`, then what it has done so far with
 `sessions read <id>`. Tell the owner in one line which session you watch.
 
 ## Watch
 
 Run `sessions watch <id> --seen <last message you have read>` in the background and end your
-turn. It returns when the muneem has spoken, when a worker has waited five minutes for it
-without an answer, or when it is gone. Read what is new with
-`sessions read <id> --since <that message>`, which also lists the commands it ran, and check:
+turn. It returns when the muneem has spoken, is stopped at a prompt, has gone silent or is
+gone. Read what is new with `sessions read <id> --since <that message>`, which also lists the
+commands it ran, and check:
 
 - **Did it miss something?** An ending, a prompt, a dead worker, a wait that is not running.
+  Between its turns `claude agents --json` shows the muneem `busy` while one runs, `idle` when
+  none does.
 - **Is what it told the owner true?** Look at the evidence, not at its wording: the commit, the
   PR, the raw output, the code it advised on.
 - **Did it keep to the owner's words?** Something done they did not allow, an answer stretched to
   cover more than it was given for, a question they had already answered.
 - **Did it break its own rules,** or do a worker's job?
 
-Then start the watch again, with `--seen` for every message you have dealt with, the
-worker's included. Nothing wrong: end the turn with "Nothing wrong." and no more, since each
-extra report costs the owner the attention the muneem is there to save.
+Then start the watch again, with `--seen <the id it printed>`. Nothing wrong: end the turn
+with "Nothing wrong." and no more, since each extra report costs the owner the attention the
+muneem is there to save.
 
 ## When something is wrong
 

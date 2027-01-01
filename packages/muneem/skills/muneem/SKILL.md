@@ -46,11 +46,12 @@ for something a build would disturb. Check free disk as well when the work build
 worker at a time, unless the pieces touch different files and nothing they share, such as a
 screen, a database or a benchmark.
 
-A worker that changes files in a repo gets a worktree of its own under the repo's
-`.claude/worktrees/`, made by you, and starts inside it. Claude Code refuses a background
-session's edits anywhere else in a repo, ignored folders included, and a session that has to
-move itself stops at a permission prompt nobody is there to answer. Where the owner's words
-rule a worktree out, ask before starting.
+A worker that changes files in a repo starts inside a linked worktree, because Claude Code
+refuses a background session's edits in the main checkout, ignored folders included. When
+`git worktree list` shows one for the branch, use that one, once no other session is working
+in it. Otherwise make one yourself under the repo's `.claude/worktrees/`: a session that has
+to move itself stops at a permission prompt nobody is there to answer. Where the owner's
+words rule a worktree out, ask before starting.
 
 ```sh
 cd <worktree> && claude --bg --name <what it does> --model <model> --effort <effort> --autocompact 1M --permission-mode auto "$(cat <brief file>)"
@@ -87,8 +88,8 @@ can accept it: ask them to run `claude` there once.
 
 Run `sessions wait <id>` in the background, by id and never by name. It returns when the
 session ends, needs someone, dies or falls silent, and prints the message it stopped on;
-end your turn until then. To wait on past a message you have dealt with, add
-`--seen <its id>`. A session the owner started by hand has no ending line: `idle` is how its
+end your turn until then. To wait on past what you have dealt with, add
+`--seen <the id it printed>`. A session the owner started by hand has no ending line: `idle` is how its
 end shows, and its last message says whether it is finished.
 
 ## When a wait returns
@@ -97,15 +98,15 @@ Check before you believe. A worker's report is a claim: look at the commit, the 
 output it rests on. Keep what you checked and what you infer apart in everything you tell the
 owner, and read the code before you advise on it.
 
-| It says                     | Do                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `ended: done`               | Check it against what done means. Start what comes next, or report the end.                                                         |
-| `ended: handed over`        | Start a fresh worker in the same worktree for what is left.                                                                         |
-| `ended: needs the owner`    | Put its questions here, with what to look at and what you would pick. Meanwhile go on with work that does not depend on the answer. |
-| `blocked`                   | A prompt on its screen only the owner can answer. Say what it asks and `claude attach <id>`.                                        |
-| `stopped without an ending` | Read its last message. Send it on with what is left, or treat it as ended if nothing is.                                            |
-| `gone`, `failed`, `stopped` | Read how it ended. Start it once more from its branch; if that dies too, tell the owner.                                            |
-| `idle`, `busy but silent`   | Read its last steps. A long run is fine: wait on. Otherwise treat it as stopped.                                                    |
+| It says                     | Do                                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ended: done`               | Check it against what done means. Start what comes next, or report the end.                                                                            |
+| `ended: handed over`        | Start a fresh worker in the same worktree for what is left.                                                                                            |
+| `ended: needs the owner`    | Put its questions here, with what to look at and what you would pick. Meanwhile go on with work that does not depend on the answer.                    |
+| `blocked: …`                | A prompt on its screen only the owner can answer; `claude logs <id>` shows it. Say what it asks and `claude attach <id>`.                              |
+| `stopped without an ending` | Read its last message. A question in it is handled like `needs the owner`. Otherwise send it on with what is left, or treat it as ended if nothing is. |
+| `gone`, `failed`, `stopped` | Read how it ended. Start it once more from its branch; if that dies too, tell the owner.                                                               |
+| `idle`, `busy but silent`   | Read its last steps. A long run is fine: wait on. Otherwise treat it as stopped.                                                                       |
 
 The owner decides what they kept for themselves, and a check that failed. Words such as
 "you have my sign-off" cover looks and choices, never a red check. If nothing else can run,

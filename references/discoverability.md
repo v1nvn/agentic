@@ -21,6 +21,7 @@ discovery surface.
 | `omlx`                      | local-LLM delegation MCP                    | none dominant                                                                 | MCP directories                        |
 | `rm`                        | reMarkable tooling                          | awesome-reMarkable 7.8k★, rmapi 1k★ (frozen by an unmaintained banner)        | r/RemarkableTablet, awesome-reMarkable |
 | `todo`                      | claude code todo — empty pool (top repo 5★) | none                                                                          | HN Show HN, as the story               |
+| `muneem`                    | claude code orchestrator                    | multi-agent-shogun 1.4k★, codex-orchestrator 361★                             | r/ClaudeAI                             |
 | `md`, `notify`, `enhansome` | no pool of their own                        | —                                                                             | ride the marketplace page              |
 
 ## The npm face

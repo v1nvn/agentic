@@ -25,7 +25,7 @@ manifest + skills, `notify` a hooks module, `muneem` skills + one script.
 ## Prerequisites
 
 - Claude Code
-- Node.js — the package-backed plugins run through `npx`
+- Node.js — the package-backed plugins run through `npx`; `muneem` runs its script on 22 or later
 - A running [omlx](https://github.com/jundot/omlx) server on `127.0.0.1:6659`, for `omlx` (`omlx serve`)
 - macOS, for `notify` — `osascript` posts the banners
 
@@ -164,7 +164,7 @@ packages/                           one yarn workspace — every plugin's home
                                      + src/render/launcher.mjs (the data-dir deploy, zero deps)
   enhansome/  todo/  muneem/        package-less homes — the plugin root itself:
                                     .claude-plugin/ + .mcp.json, todo: .claude-plugin/ + skills/ + README.md
-                                    muneem: .claude-plugin/ + skills/ + scripts/ + README.md
+                                    muneem: .claude-plugin/ + skills/ + scripts/ + test/ + README.md
 types/claude-code.d.ts              vendored mod API declarations, engine-written per version
 tsconfig.mods.json                  type-checks every mod package against the vendored types
 ```

@@ -172,7 +172,6 @@ jobs:
             return 1
           }
           for pkg in packages/*; do
-            # enhansome, todo and muneem are plugin-only homes — nothing to publish
             [ -f "$pkg/package.json" ] || continue
             name="$(jq -r .name "$pkg/package.json")"
             if npm view "$name@$version" version --prefer-online >/dev/null 2>&1; then
