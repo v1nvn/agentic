@@ -98,17 +98,18 @@ Check before you believe. A worker's report is a claim: look at the commit, the 
 output it rests on. Keep what you checked and what you infer apart in everything you tell the
 owner, and read the code before you advise on it.
 
-A worker's first `done` or `handed over` is not acted on yet, because a worker that says it
-has written everything down has often left something out. Send it this with SendMessage, once,
-then wait on with `--seen`:
+The first time a worker ends with `done` or `handed over`, do not act on it yet. Send it this
+with SendMessage, once, then wait on with `--seen`; the ending that follows is the one you
+check and act on:
 
 ```
-Load the skill todo:handoff and run it over everything you touched. Without that skill, make
-sure instead that <the record> holds everything that exists only in this session. Commit and
-push what the owner allows, and end with the same MUNEEM line again.
+Please ensure the progress threads, you have touched are self contained, you have not skipped anything relevant that is only in your context or thinking or scratchpad etc.
+Where the work has no thread, the same goes for its record (a PR, an issue) or the handoff
+prompt. Commit and push what the owner allows, and end with the same MUNEEM line again.
 ```
 
-The ending that follows is the one the table is for.
+It is a second message and not a line in the brief, because what a worker left out turns up
+when it is asked again after it believes it has finished.
 
 | It says                     | Do                                                                                                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |

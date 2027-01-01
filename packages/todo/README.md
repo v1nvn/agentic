@@ -10,9 +10,9 @@ the rules and the verbs; every repo carries data only.
 | `/todo:new`     | `[title]`        | Start a thread the moment it is picked up. Title given: used. Skipped: derived. A thread file is folded from the sitting's notes.                                |
 | `/todo:review`  | `<pr \| thread>` | Blind review of one PR, or of every PR a thread landed against its Goal: reads the thread as it stood at the base, verifies each finding, prints them and stops. |
 | `/todo:status`  | `[thread]`       | Read-only projection: the board (no arg), or one thread's state · next step.                                                                                     |
-| `/todo:handoff` | —                | Continue this session in a fresh one: thread file and pointer, or a self-contained block; then check that nothing the next session needs is known only here.     |
+| `/todo:handoff` | —                | Continue this session in a fresh one: update the thread file and emit a pointer, or a self-contained block when none exists.                                     |
 
-The verbs auto-invoke on their triggers — handoff asks, "is the thread self contained?", what's-next
+The verbs auto-invoke on their triggers — handoff asks, what's-next
 asks, thread starts, fresh-repo setup. `/todo:review` runs only when typed; an audit runs when the owner asks — the repo, a thread, a unit — or when the rules' stamp gate fires the auditor, whose script restamps a rules-unchanged lag in place.
 
 The owner opens each session, or has `/muneem` run them. A thread is built one group at a time, in a fresh session per group under the rules' build habits — a branch per group, one commit per unit, a draft PR it never merges; `/todo:review <pr>` in a fresh session per PR, `/todo:review <thread>` before the last group's PR merges, then the close. The owner routes review findings — fixing them in the review session or pasting them into the session building the group.

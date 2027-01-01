@@ -27,9 +27,8 @@ one. Each ends on one of three lines, which is what the muneem waits for:
 | `MUNEEM: handed over`     | Its context is full; a fresh session takes the rest. |
 | `MUNEEM: needs the owner` | It has a question. You answer it in the muneem.      |
 
-The first `done` or `handed over` is sent back once: the worker runs `/todo:handoff` over
-everything it touched, or the same check in one sentence when the `todo` plugin is not
-installed, and ends again.
+The first `done` or `handed over` is not acted on yet. The muneem asks that worker once more
+whether the threads it touched are self-contained, and acts on the ending that follows.
 
 `scripts/sessions.mjs` does the reading and waiting for both skills, and works in a shell:
 
