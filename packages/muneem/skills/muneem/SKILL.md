@@ -98,6 +98,18 @@ Check before you believe. A worker's report is a claim: look at the commit, the 
 output it rests on. Keep what you checked and what you infer apart in everything you tell the
 owner, and read the code before you advise on it.
 
+A worker's first `done` or `handed over` is not acted on yet, because a worker that says it
+has written everything down has often left something out. Send it this with SendMessage, once,
+then wait on with `--seen`:
+
+```
+Load the skill todo:handoff and run it over everything you touched. Without that skill, make
+sure instead that <the record> holds everything that exists only in this session. Commit and
+push what the owner allows, and end with the same MUNEEM line again.
+```
+
+The ending that follows is the one the table is for.
+
 | It says                     | Do                                                                                                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `ended: done`               | Check it against what done means. Start what comes next, or report the end.                                                                            |

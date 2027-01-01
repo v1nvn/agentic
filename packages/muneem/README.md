@@ -27,6 +27,10 @@ one. Each ends on one of three lines, which is what the muneem waits for:
 | `MUNEEM: handed over`     | Its context is full; a fresh session takes the rest. |
 | `MUNEEM: needs the owner` | It has a question. You answer it in the muneem.      |
 
+The first `done` or `handed over` is sent back once: the worker runs `/todo:handoff` over
+everything it touched, or the same check in one sentence when the `todo` plugin is not
+installed, and ends again.
+
 `scripts/sessions.mjs` does the reading and waiting for both skills, and works in a shell:
 
 ```sh
