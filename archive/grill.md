@@ -20,7 +20,8 @@ not lived.
 
 ## Next step
 
-Owner ruling on G1.
+Killed by the owner: no build stalled on an ambiguous unit, and the consult and the
+builder stop it was weighed against left with `/todo:run`.
 
 ## Steps
 
