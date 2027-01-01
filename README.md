@@ -16,7 +16,7 @@ manifest + skills, `notify` a hooks module, `muneem` skills + one script.
 | **zai**         | GLM Coding Plan quota and usage — the report as a pane.                                                                                | `/zai-usage`                                          |
 | **tokens**      | Live token usage — the account report as a pane, and the live session (context, flow, limits, agents) as a pane.                       | `/tokens-usage`, `/tokens-top`                        |
 | **statusline**  | Pick a theme for the status line + agent panel, or revert the setup.                                                                   | `/statusline:lab`                                     |
-| **todo**        | Work tracking — the rules plus six verbs over `TODO.md`, `progress/`, `references/`, `archive/`. Every repo carries data only.         | `/todo:new`, or a what's-next ask                     |
+| **todo**        | Work tracking — the rules plus five verbs over `TODO.md`, `progress/`, `references/`, `archive/`. Every repo carries data only.        | `/todo:new`, or a what's-next ask                     |
 | **notify**      | Native macOS banners on permission prompts and true-done turns — the repo, the session's own title, the message itself.                | automatic — fires on its own                          |
 | **muneem**      | Runs other Claude Code sessions for you, checks their work and brings you what needs you. A second skill watches the muneem.           | `/muneem`, `/muneem:watch`                            |
 
