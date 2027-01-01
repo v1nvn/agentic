@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "yarn workspaces foreach --all run test",
+    "test": "yarn workspaces foreach --all run test && vitest run --dir packages/muneem",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.mods.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

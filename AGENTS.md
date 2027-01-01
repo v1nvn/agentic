@@ -6,14 +6,16 @@ A Claude Code plugin marketplace: `readability` and `omlx` (local MCP servers) p
 `/zai-usage` and `/tokens-usage` open the usage panes, `/tokens-top` the live
 session),
 `statusline` (status line +
-agent panel), `notify` (native macOS banners), and
-`todo` (work tracking) — ten
+agent panel), `notify` (native macOS banners),
+`muneem` (runs other sessions), and
+`todo` (work tracking) — eleven
 independently-installable plugins
 in one repo. Each plugin's root is its package home, `packages/<name>/` itself.
 Seven homes publish npm code (`@v1nvn/*`), while
 `enhansome` points its
-`.mcp.json` at the deployed server, and `notify` and `todo` carry no package —
-`notify` a manifest and a hooks module, `todo` manifest, skills and agents.
+`.mcp.json` at the deployed server, and `notify`, `todo` and `muneem` carry no package —
+`notify` a manifest and a hooks module, `todo` manifest, skills and agents, `muneem`
+manifest, skills and one script.
 
 ## Philosophy
 
@@ -67,7 +69,7 @@ name or shape wins.
   `node_modules`, so `publish-face.mjs` compiles it in place before
   `yarn npm publish` and release.yml reverts it before any commit. A home
   without a `package.json`
-  (`enhansome`, `todo`) holds only its plugin surfaces. Every `npx -y
+  (`enhansome`, `todo`, `muneem`) holds only its plugin surfaces. Every `npx -y
 @v1nvn/*` line and every core dependency pin, config, manifest or `.md`
   surface, is version-pinned to the train by `set-version.mjs`, which also
   regenerates the lockfiles — the per-home package-locks and the root
@@ -103,7 +105,7 @@ name or shape wins.
   installs the manifest+lock pair with a frozen `npm ci` and skips the install
   on any disagreement — so it carries runtime dependencies only, and
   `set-version.mjs --check` holds the pair in agreement.
-- **Ten independent plugins, one marketplace.** Never collapse them into a
+- **Eleven independent plugins, one marketplace.** Never collapse them into a
   mega-plugin; each installs and runs on its own.
 - **statusline ships exactly one skill** — root `SKILL.md`, invoked as
   `/statusline:lab` (the plugin prefix is irremovable), folding
@@ -164,6 +166,8 @@ time, so it speaks only to that model.
 - **todo: `rules` is the primary skill.** It defines the thread-file shape every other
   todo skill reads and writes, and they stay in sync with it — a change to one lands in the
   others in the same change.
+- **muneem stays general.** It starts, waits, checks and relays. How a repo builds, tests or
+  reviews lives in that repo, and a rule enters the skill only when any run could need it.
 - **A subagent is steered by its role file and its brief, never by hooks.** Hooks that
   block, rewrite or inject into a worker's calls are regressions waiting to happen.
 - **Promotion out of a thread is rare and strict.** A rule reaches a consumer repo's

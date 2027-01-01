@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+const SCRIPT_RUN =
+  /\bnode\s+"?(\$\{CLAUDE_PLUGIN_ROOT\}\/)?([^\s"'`]*\bscripts\/[^\s"'`]+\.m?js)/g;
 const repoRoot = process.cwd();
 const errors = [];
 
@@ -22,6 +24,11 @@ function parseFrontmatter(md) {
   return { frontmatter, body: lines.slice(end + 1).join('\n') };
 }
 
+const pluginRootOf = dir =>
+  fs.existsSync(path.join(dir, '.claude-plugin'))
+    ? dir
+    : pluginRootOf(path.dirname(dir));
+
 function lintSkill(skillMdPath) {
   const rel = path.relative(repoRoot, skillMdPath);
   const parsed = parseFrontmatter(fs.readFileSync(skillMdPath, 'utf8'));
@@ -37,12 +44,12 @@ function lintSkill(skillMdPath) {
   }
 
   const skillDir = path.dirname(skillMdPath);
-  const refs = new Set(
-    [...parsed.body.matchAll(/\bnode\s+scripts\/([^\s"'`]+)/g)].map(m => m[1]),
+  const scriptPaths = new Set(
+    [...parsed.body.matchAll(SCRIPT_RUN)].map(([, fromPluginRoot, scriptRel]) =>
+      path.join(fromPluginRoot ? pluginRootOf(skillDir) : skillDir, scriptRel),
+    ),
   );
-  for (const scriptRel of refs) {
-    if (!/\.(js|mjs)$/.test(scriptRel)) continue;
-    const scriptPath = path.join(skillDir, 'scripts', scriptRel);
+  for (const scriptPath of scriptPaths) {
     const scriptRepoRel = path.relative(repoRoot, scriptPath);
     if (!fs.existsSync(scriptPath)) {
       errors.push(`${rel}: referenced script missing: ${scriptRepoRel}`);

@@ -1,0 +1,10 @@
+{
+  "name": "muneem",
+  "version": "0.58.1",
+  "description": "Runs other Claude Code sessions for you — starts them, waits, checks what they did, brings you only what needs you — and a watcher that checks the muneem itself.",
+  "author": {
+    "name": "v1nvn",
+    "email": "v1n@outlook.com"
+  },
+  "license": "MIT"
+}
