@@ -1,6 +1,6 @@
 {
   "name": "todo",
-  "version": "0.59.0",
+  "version": "0.60.0",
   "description": "Work tracking \u2014 the rules plus five verbs (init, new, review, status, handoff) over TODO.md, progress/, references/, archive/, and the auditor agent an audit dispatches.",
   "author": {
     "name": "v1nvn",

@@ -2,7 +2,7 @@
   "mcpServers": {
     "readability": {
       "command": "npx",
-      "args": ["-y", "@v1nvn/readability@0.59.0"]
+      "args": ["-y", "@v1nvn/readability@0.60.0"]
     }
   }
 }

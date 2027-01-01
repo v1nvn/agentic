@@ -1,6 +1,6 @@
 {
   "name": "@v1nvn/readability",
-  "version": "0.59.0",
+  "version": "0.60.0",
   "description": "MCP server that turns rendered (post-JS) HTML into clean Markdown + metadata via Readability, Turndown, and DOMPurify.",
   "type": "module",
   "main": "./src/index.ts",
@@ -45,7 +45,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@mozilla/readability": "^0.6.0",
-    "@v1nvn/agentic-core": "0.59.0",
+    "@v1nvn/agentic-core": "0.60.0",
     "dompurify": "^3.4.17",
     "jsdom": "^31.3.0",
     "remark-gfm": "^4.0.1",
