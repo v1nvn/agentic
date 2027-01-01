@@ -54,7 +54,7 @@ function convertAnnotations(document: Document): void {
     try {
       const katex = annotation.closest(`.${KATEX_CLASS}`);
       const math = annotation.closest('math');
-      let container: Element = annotation;
+      let container = annotation;
       let display = false;
       if (katex) {
         container = katex;
@@ -95,8 +95,7 @@ function convertOrphanedKatex(document: Document): void {
 
 // MathJax v2/v3 inline + display source scripts. These `<script>` nodes are
 // removed by normalize's generic script-removal AND by DOMPurify, so they must
-// be converted here, before that loop runs. MathJax scripts do not use
-// `<annotation>`, so they are handled separately from `convertAnnotations`.
+// be converted here, before that loop runs.
 function convertMathJax(document: Document): void {
   const scripts = document.querySelectorAll(
     `script[type="${MATHJAX_INLINE_TYPE}"], script[type="${MATHJAX_DISPLAY_TYPE}"]`,

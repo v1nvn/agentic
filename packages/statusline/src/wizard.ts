@@ -54,7 +54,7 @@ export async function createWizard(
   let pass: Pass = 'themes';
   let themeAt = 0;
   let picked: ThemeName = names[0];
-  let base: Readonly<Record<string, string>> = DEFAULT_PICKS;
+  let base = DEFAULT_PICKS;
   let offered: {
     readonly alternatives: readonly string[];
     readonly item: string;
@@ -102,8 +102,6 @@ export async function createWizard(
     return overrides.get(item) ?? base[item];
   }
 
-  // An override lives only while it differs from the theme's own pick — the
-  // save records the name plus true differences, never a resolved draft.
   function setPick(item: string, alt: string): void {
     if (alt === base[item]) {
       overrides.delete(item);

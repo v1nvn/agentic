@@ -44,14 +44,13 @@ function member(source: unknown, key: string): unknown {
 }
 
 function field(source: unknown, path: string): unknown {
-  let current: unknown = source;
+  let current = source;
   for (const key of path.split('.')) {
     current = member(current, key);
   }
   return current;
 }
 
-// A container in a scalar field reads as empty text, never as JSON.
 function fieldText(value: unknown): string {
   if (typeof value === 'string') {
     return stripControls(value);

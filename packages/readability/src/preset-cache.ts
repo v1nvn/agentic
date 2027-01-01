@@ -39,7 +39,7 @@ const presetFileSchema = z.object({
     .refine(
       scope => scope.include !== undefined || scope.exclude !== undefined,
       {
-        message: 'scope must carry include or exclude',
+        error: 'scope must carry include or exclude',
       },
     ),
 });
@@ -110,7 +110,6 @@ export function loadPresetDir(dir: string): PresetCacheReport {
   return { loaded, pruned, skipped };
 }
 
-// Env-resolving entry point for the boot paths; undefined means disabled.
 export function loadPresets(
   env: NodeJS.ProcessEnv = process.env,
 ): PresetCacheReport | undefined {

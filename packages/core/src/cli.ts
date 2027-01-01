@@ -36,8 +36,6 @@ export interface CliInvocation {
   readonly root: Record<string, unknown>;
 }
 
-// A --help ask caught mid-parse: the parse doors return it instead of exiting,
-// and runCli answers it (the help payload) on stdout with 0.
 export class HelpRequested extends Error {
   readonly command: Command;
 
@@ -73,7 +71,7 @@ function addOption(cmd: Command, option: CliOption): void {
   if (parse !== undefined) {
     // A plain Error from a parse fn skips commander's exitOverride, which is
     // what records the subcommand for the usage print — wrap it so it rides.
-    built.argParser((value: string) => {
+    built.argParser(value => {
       try {
         return parse(value);
       } catch (err) {

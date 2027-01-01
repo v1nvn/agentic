@@ -6,9 +6,6 @@ interface HeadingMatch {
   readonly level: number;
 }
 
-// Match the first heading by normalized text. Exact equality wins; otherwise
-// fall back to the first substring match so a short query ("auth") still
-// lands on a longer heading ("Authentication") without forcing an exact match.
 function findHeading(
   document: Document,
   query: string,
@@ -99,7 +96,7 @@ export function scopeToHeading(
   }
   const { heading, level } = match;
   const container = findFlowContainer(heading);
-  let startChild: Element = heading;
+  let startChild = heading;
   while (startChild.parentElement && startChild.parentElement !== container) {
     startChild = startChild.parentElement;
   }

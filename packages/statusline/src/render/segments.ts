@@ -34,7 +34,7 @@ type SegmentRenderer = (input: SegmentInput) => Line;
 
 const SHORT_AT = 15;
 const PART = ['▏', '▎', '▍', '▌', '▋', '▊', '▉', '█'];
-const GRAY: Ink = rgb(68, 71, 90);
+const GRAY = rgb(68, 71, 90);
 const HEAT: readonly Ink[] = [
   [48, 242, 36],
   [63, 242, 36],

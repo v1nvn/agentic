@@ -23,7 +23,6 @@ import { parseRow } from './payload.ts';
 import {
   renderSegment,
   type SegmentInput,
-  type Separators,
   styleSeparators,
 } from './segments.ts';
 
@@ -53,8 +52,6 @@ export function vlen(text: string): number {
   return n;
 }
 
-// The `[...]` suffix a fit step strips from the model name — shared by both
-// engines so the two ports keep the same cut.
 export function stripModelSuffix(name: string): string {
   const at = name.lastIndexOf('[');
   const cut = at === -1 ? name : name.slice(0, at);
@@ -104,7 +101,7 @@ export function renderStatusline(input: RenderInput): string {
   function compose(mode: Mode): Line {
     const from = mode === 'l2' ? wrapAt : 0;
     const to = mode === 'l1' ? wrapAt : clusters.length;
-    const { join, sep }: Separators = styleSeparators(picks.style);
+    const { join, sep } = styleSeparators(picks.style);
     const segs: Segment[] = [];
     let first = true;
     for (let ci = from; ci < to; ci++) {

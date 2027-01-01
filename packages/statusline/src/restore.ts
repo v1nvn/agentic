@@ -140,7 +140,7 @@ export function restore(options: RestoreOptions): RestoreResult {
     }
   }
 
-  let next: null | string = raw;
+  let next = raw;
   let deleteFile = false;
   if (actions.length > 0 && raw !== null) {
     const stripped = removals.length > 0 ? removeMembers(raw, removals) : raw;
