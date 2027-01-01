@@ -1,9 +1,10 @@
 version: 2
 
 updates:
-  # Keeps the SHA-pinned actions moving; without it the pins go stale.
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly
     commit-message:
