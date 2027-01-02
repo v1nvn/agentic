@@ -3,14 +3,14 @@
 Work tracking: `TODO.md` → `progress/` → `references/` → `archive/`. The plugin carries
 the rules and the verbs; every repo carries data only.
 
-| Skill           | Args             | What it does                                                                                                                                                     |
-| --------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/todo:rules`   | —                | The tracking rules, the single copy. Loads on any touch of `TODO.md`, `progress/`, `references/`, or `archive/`.                                                 |
-| `/todo:init`    | —                | Fresh setup only: creates `TODO.md`, `progress/`, `archive/`, `archive/completed.md`. No repo arg, no migration.                                                 |
-| `/todo:new`     | `[title]`        | Start a thread the moment it is picked up. Title given: used. Skipped: derived. A thread file is folded from the sitting's notes.                                |
-| `/todo:review`  | `<pr \| thread>` | Blind review of one PR, or of every PR a thread landed against its Goal: reads the thread as it stood at the base, verifies each finding, prints them and stops. |
-| `/todo:status`  | `[thread]`       | Read-only projection: the board (no arg), or one thread's state · next step.                                                                                     |
-| `/todo:handoff` | —                | Continue this session in a fresh one: update the thread file and emit a pointer, or a self-contained block when none exists.                                     |
+| Skill           | Args                       | What it does                                                                                                                                                                                                                                       |
+| --------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/todo:rules`   | —                          | The tracking rules, the single copy. Loads on any touch of `TODO.md`, `progress/`, `references/`, or `archive/`.                                                                                                                                   |
+| `/todo:init`    | —                          | Fresh setup only: creates `TODO.md`, `progress/`, `archive/`, `archive/completed.md`. No repo arg, no migration.                                                                                                                                   |
+| `/todo:new`     | `[title]`                  | Start a thread the moment it is picked up. Title given: used. Skipped: derived. A thread file is folded from the sitting's notes.                                                                                                                  |
+| `/todo:review`  | `<pr \| thread> [rulings]` | Blind review of one PR, or of every PR a thread landed against its Goal: runs `/code-review` beside its own pass, reads the thread as it stood at the base and the owner's rulings, verifies each finding, prints them with their fixes and stops. |
+| `/todo:status`  | `[thread]`                 | Read-only projection: the board (no arg), or one thread's state · next step.                                                                                                                                                                       |
+| `/todo:handoff` | —                          | Continue this session in a fresh one: update the thread file and emit a pointer, or a self-contained block when none exists.                                                                                                                       |
 
 The verbs auto-invoke on their triggers — handoff asks, what's-next
 asks, thread starts, fresh-repo setup. `/todo:review` runs only when typed; an audit runs when the owner asks — the repo, a thread, a unit — or when the rules' stamp gate fires the auditor, whose script restamps a rules-unchanged lag in place.
