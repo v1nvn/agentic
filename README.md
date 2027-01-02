@@ -18,7 +18,7 @@ manifest + skills, `notify` a hooks module, `muneem` skills + one script.
 | **statusline**  | Pick a theme for the status line + agent panel, or revert the setup.                                                                   | `/statusline:lab`                                     |
 | **todo**        | Work tracking — the rules plus five verbs over `TODO.md`, `progress/`, `references/`, `archive/`. Every repo carries data only.        | `/todo:new`, or a what's-next ask                     |
 | **notify**      | Native macOS banners on permission prompts and true-done turns — the repo, the session's own title, the message itself.                | automatic — fires on its own                          |
-| **muneem**      | Runs other Claude Code sessions for you, checks their work and brings you what needs you. A second skill watches the muneem.           | `/muneem`, `/muneem:watch`                            |
+| **muneem**      | Runs other Claude Code sessions for you, reads their reports and brings you what needs you. A second skill watches the muneem.         | `/muneem`, `/muneem:watch`                            |
 
 `rm`, `md`, `zai`, `tokens` and `notify` are zero-token the mod way — a function-hook module serves a surface the model never reads.
 

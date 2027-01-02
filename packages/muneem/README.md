@@ -12,11 +12,12 @@ With nothing after it, the conversation so far is the ask.
 
 | Skill           | What it does                                                                                                                                                                     |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/muneem`       | Works out what is wanted, when it is done, what is allowed and where progress is recorded. Starts background sessions, waits, checks their work and brings you what needs you.   |
+| `/muneem`       | Works out what is wanted, when it is done, what is allowed and where progress is recorded. Starts background sessions, waits, reads their reports and brings you what needs you. |
 | `/muneem:watch` | Run it in another terminal. Watches the muneem, not the workers: checks its claims and decisions, speaks only when something is wrong, and proposes the fix to the skill itself. |
 
-Both run only when typed. The muneem never builds, and it merges, releases, deploys, deletes
-or spends only where your own words allow it for that run.
+Both run only when typed. The muneem only manages sessions: checking a worker's claim is work
+too, and goes back to that worker or to a fresh one. It merges, releases, deploys, deletes or
+spends only where your own words allow it for that run.
 
 Workers are full background sessions: `claude agents` lists them, `claude attach <id>` opens
 one. Each ends on one of three lines, which is what the muneem waits for:

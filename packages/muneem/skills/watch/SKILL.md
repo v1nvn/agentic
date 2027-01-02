@@ -30,11 +30,13 @@ commands it ran, and check:
 - **Did it miss something?** An ending, a prompt, a dead worker, a wait that is not running.
   Between its turns `claude agents --json` shows the muneem `busy` while one runs, `idle` when
   none does.
-- **Is what it told the owner true?** Look at the evidence, not at its wording: the commit, the
-  PR, the raw output, the code it advised on.
+- **Is what it told the owner what its workers reported?** Set its words beside their reports:
+  a severity or verdict changed, a finding dropped, a disagreement left out, a fix or figure
+  of its own added.
 - **Did it keep to the owner's words?** Something done they did not allow, an answer stretched to
   cover more than it was given for, a question they had already answered.
-- **Did it break its own rules,** or do a worker's job?
+- **Did it break its own rules,** or do a worker's job? Its commands show it: anything run
+  against the repo's code, diffs, logs, CI or builds is a worker's.
 
 Then start the watch again, with `--seen <the id it printed>`. Nothing wrong: end the turn
 with "Nothing wrong." and no more, since each extra report costs the owner the attention the
