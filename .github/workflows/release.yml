@@ -63,23 +63,28 @@ jobs:
             claude plugin validate "$m"
           done
 
-      # The lockfiles pin the train's own core version with its registry
-      # integrity hash, so core must be on npm before they regenerate — the
-      # publish job's per-package skip then publishes only the remaining homes.
-      # Core is the one package that goes out before the re-gate below: the
-      # lock regen that completes the bumped tree needs it on the registry, so
-      # its gate is this job's needs.gate on the pre-bump tree plus the bump
-      # scripts' own --check runs.
-      - name: Publish core at the new version
+      # The lockfiles pin core's registry integrity hash, so core goes out before
+      # the re-gate and the push below: a run that dies in between leaves this
+      # number on npm while main still offers it to the next dispatch.
+      - name: Publish core at the first version not taken by a different core
         run: |
-          version="$(jq -r .version .claude-plugin/marketplace.json)"
-          if npm view "@v1nvn/agentic-core@$version" version --prefer-online >/dev/null 2>&1; then
-            echo "::notice::@v1nvn/agentic-core@$version already on npm; skipping."
-          else
-            node .github/scripts/publish-face.mjs packages/core
-            (cd packages/core && npm publish --provenance)
-            node .github/scripts/publish-face.mjs --revert packages/core
-          fi
+          core=@v1nvn/agentic-core
+          node .github/scripts/publish-face.mjs packages/core
+          while
+            version="$(jq -r .version .claude-plugin/marketplace.json)"
+            npm view "$core@$version" version --prefer-online >/dev/null 2>&1
+          do
+            drift="$(npm diff --diff="$core@$version" --diff=./packages/core)"
+            if [ -z "$drift" ]; then
+              echo "::notice::$core@$version already on npm with this content; skipping."
+              node .github/scripts/publish-face.mjs --revert packages/core
+              exit 0
+            fi
+            echo "::warning::$core@$version is on npm with different content; moving to the next patch."
+            node .github/scripts/set-version.mjs --bump patch --no-locks
+          done
+          (cd packages/core && npm publish --provenance)
+          node .github/scripts/publish-face.mjs --revert packages/core
       # Post-publish visibility is asynchronous on the registry's side: the
       # per-version URL answers within seconds while the packument route npm
       # resolves through has served pre-publish state for minutes past the
