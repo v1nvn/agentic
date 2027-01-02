@@ -45,8 +45,8 @@ its report. A PR no thread built has the diff and the rulings as its whole conte
 
 Two passes look for findings: a separate reviewer, and you.
 
-**The reviewer.** Once the commits are known, load the `code-review` skill with exactly these
-arguments, the commits written out:
+**The reviewer.** Once the commits are known, start the `code-review` skill, which runs as a
+separate subagent, with exactly these arguments, the commits written out:
 
 ```
 high <base commit>...<head commit> --max-findings all --include-nits --include-pre-existing
