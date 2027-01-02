@@ -82,6 +82,9 @@ exists`: the publish exits red with the version on npm. After a red publish
 - Reruns are per-package idempotent — versions already on npm are skipped and
   the remainder publishes. A version that landed before a failure keeps its
   state: provenance cannot be retro-fitted.
+- A bump whose core version is already on npm with different content moves to
+  the next free patch: after a failed `0.61.0`, a changed core releases as
+  `0.61.1`.
 - Any push to `main` while a package is unpublished or untrusted re-fails
   `release.yml`. Finish the bootstrap before pushing again.
 
